@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #ffe4e1; /* Soft Rose */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #container {
+      padding: 20px;
+    }
+
+    h1 {
+      color: #d02e5e;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #808080;
+      color: white;
+    }
+
+    .gif-container img {
+      max-width: 400px;
+      height: auto;
+      max-height: 300px; /* Limits height to keep buttons on screen */
+      border-radius: 15px;
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+
+    /* Success Message Styling */
+    #success-content {
+      display: none;
+    }
+
+    .celebration {
+      font-size: 1.5rem;
+      color: #d02e5e;
+    }
+  </style>
+</head>
+<body>
+
+<div id="question-content">
+  <div class="gif-container">
+    <img id="mainGif" src="https://media.tenor.com/tsFBHGxponYAAAAj/bubu-dudu.gif" alt="Cute bear">
+  </div>
+  <h1>Will you be my Valentine? 🩵🌹</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes!</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div id="success-content">
+  <div class="gif-container">
+    <img src="https://media1.tenor.com/m/e7S1Y510BSEAAAAd/bubu-dudu-valentine%27s-day-happy-valentine%27s-day-bubu.gif" alt="Happy dance">
+  </div>
+  <h1 class="celebration">Yay! I knew you'd say yes! 🥹❤️</h1>
+  <p>See you on the 14th!</p>
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const questionContent = document.getElementById('question-content');
+  const successContent = document.getElementById('success-content');
+  const mainGif = document.getElementById('mainGif');
+
+  let yesFontSize = 1.2;
+  let noPadding = 15;
+
+  const messages = [
+    "Are you sure my Wynnie Boo? 🥺",
+    "Really sure?? 🥺",
+    "Think about it! 😡",
+    "Last chance! 😩",
+    "Surely not? 😤",
+    "You might regret this! 😖",
+    "Give it another thought! 😈",
+    "Are you absolutely sure? 🙈",
+    "This could be a mistake! 😨",
+    "BB NAMAN!!!! 🤧"
+  ];
+
+  // List of 5 GIFs for when "No" is clicked
+  const noGifs = [
+    "https://media1.tenor.com/m/3OJLuggNiuUAAAAC/bubu-dudu-crying.gif", // 1. Kick/Angry
+    "https://media1.tenor.com/m/unWngQcGiyEAAAAC/dudu-crying-looking-at-phone-texting.gif",        // 2. Crying
+    "https://media1.tenor.com/m/4SoVm7M4gawAAAAC/kirk-cousins.gif",   // 3. Sad floor
+    "https://media1.tenor.com/m/jDXNIPAp7h4AAAAC/sad-dog-sad-face.gif",         // 4. Dramatic cry
+    "https://media1.tenor.com/m/IMxQ6Pil13cAAAAd/anyealator-sad-dog.gif"   // 5. Annoyed
+  ];
+
+  let messageIndex = 0;
+
+  noBtn.addEventListener('click', () => {
+    // 1. Randomize GIF (pick one from the list 0-4)
+    const randomIndex = Math.floor(Math.random() * noGifs.length);
+    mainGif.src = noGifs[randomIndex];
+
+    // 2. Make Yes button bigger
+    yesFontSize += 0.5;
+    yesBtn.style.fontSize = `${yesFontSize}rem`;
+    yesBtn.style.padding = `${yesFontSize * 10}px ${yesFontSize * 20}px`;
+
+    // 3. Shrink No button slightly
+    if (noPadding > 5) {
+      noPadding -= 1;
+      noBtn.style.padding = `${noPadding}px ${noPadding * 1.5}px`;
+      noBtn.style.fontSize = `${noPadding / 12}rem`;
+    }
+
+    // 4. Change No button text
+    noBtn.innerText = messages[messageIndex];
+    messageIndex = (messageIndex + 1) % messages.length;
+  });
+
+  yesBtn.addEventListener('click', () => {
+    questionContent.style.display = 'none';
+    successContent.style.display = 'block';
+  });
+</script>
+</body>
+</html>
