@@ -18,6 +18,26 @@
       overflow: hidden;
     }
 
+    /* Start Screen for iOS Music Autoplay */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #ff4d6d;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      cursor: pointer;
+    }
+
+    #overlay h2 { font-size: 2rem; margin-bottom: 10px; }
+    #overlay p { font-size: 1rem; opacity: 0.9; }
+
     #container {
       padding: 20px;
     }
@@ -59,13 +79,12 @@
     .gif-container img {
       max-width: 400px;
       height: auto;
-      max-height: 300px; /* Limits height to keep buttons on screen */
+      max-height: 300px;
       border-radius: 15px;
       margin-bottom: 20px;
       object-fit: cover;
     }
 
-    /* Success Message Styling */
     #success-content {
       display: none;
     }
@@ -77,6 +96,15 @@
   </style>
 </head>
 <body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="overlay">
+  <h2>Tap to Open 💌</h2>
+  <p>(Sound on 🔊)</p>
+</div>
 
 <div id="question-content">
   <div class="gif-container">
@@ -93,7 +121,7 @@
   <div class="gif-container">
     <img src="https://media1.tenor.com/m/e7S1Y510BSEAAAAd/bubu-dudu-valentine%27s-day-happy-valentine%27s-day-bubu.gif" alt="Happy dance">
   </div>
-  <h1 class="celebration">Yay! I knew you'd say yes! 🥹❤️</h1>
+  <h1 class="celebration">Yay!! I knew you'd say yes! 🥹❤️</h1>
   <p>See you on the 14th!</p>
 </div>
 
@@ -103,9 +131,17 @@
   const questionContent = document.getElementById('question-content');
   const successContent = document.getElementById('success-content');
   const mainGif = document.getElementById('mainGif');
+  const music = document.getElementById('bgMusic');
+  const overlay = document.getElementById('overlay');
 
   let yesFontSize = 1.2;
   let noPadding = 15;
+
+  // Music & Overlay logic
+  overlay.addEventListener('click', () => {
+    overlay.style.display = 'none';
+    music.play();
+  });
 
   const messages = [
     "Are you sure my Wynnie Boo? 🥺",
@@ -120,35 +156,30 @@
     "BB NAMAN!!!! 🤧"
   ];
 
-  // List of 5 GIFs for when "No" is clicked
   const noGifs = [
-    "https://media1.tenor.com/m/3OJLuggNiuUAAAAC/bubu-dudu-crying.gif", // 1. Kick/Angry
-    "https://media1.tenor.com/m/unWngQcGiyEAAAAC/dudu-crying-looking-at-phone-texting.gif",        // 2. Crying
-    "https://media1.tenor.com/m/4SoVm7M4gawAAAAC/kirk-cousins.gif",   // 3. Sad floor
-    "https://media1.tenor.com/m/jDXNIPAp7h4AAAAC/sad-dog-sad-face.gif",         // 4. Dramatic cry
-    "https://media1.tenor.com/m/IMxQ6Pil13cAAAAd/anyealator-sad-dog.gif"   // 5. Annoyed
+    "https://media1.tenor.com/m/3OJLuggNiuUAAAAC/bubu-dudu-crying.gif",
+    "https://media1.tenor.com/m/unWngQcGiyEAAAAC/dudu-crying-looking-at-phone-texting.gif",
+    "https://media1.tenor.com/m/4SoVm7M4gawAAAAC/kirk-cousins.gif",
+    "https://media1.tenor.com/m/jDXNIPAp7h4AAAAC/sad-dog-sad-face.gif",
+    "https://media1.tenor.com/m/IMxQ6Pil13cAAAAd/anyealator-sad-dog.gif"
   ];
 
   let messageIndex = 0;
 
   noBtn.addEventListener('click', () => {
-    // 1. Randomize GIF (pick one from the list 0-4)
     const randomIndex = Math.floor(Math.random() * noGifs.length);
     mainGif.src = noGifs[randomIndex];
 
-    // 2. Make Yes button bigger
     yesFontSize += 0.5;
     yesBtn.style.fontSize = `${yesFontSize}rem`;
     yesBtn.style.padding = `${yesFontSize * 10}px ${yesFontSize * 20}px`;
 
-    // 3. Shrink No button slightly
     if (noPadding > 5) {
       noPadding -= 1;
       noBtn.style.padding = `${noPadding}px ${noPadding * 1.5}px`;
       noBtn.style.fontSize = `${noPadding / 12}rem`;
     }
 
-    // 4. Change No button text
     noBtn.innerText = messages[messageIndex];
     messageIndex = (messageIndex + 1) % messages.length;
   });
@@ -160,3 +191,4 @@
 </script>
 </body>
 </html>
+s
